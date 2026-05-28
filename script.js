@@ -33,13 +33,26 @@ function playRound(humanChoice, computerChoice) {
 
     } else {
         console.log(`You Lose!${computerChoice} beat ${humanChoice}`);
-        computerChoice++;
+        computerScore++;
     }
     console.log(`your score is ${humanScore}`);
     console.log(`computer score is ${computerScore}`);
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+function playGame() {
+
+    let humanSelection;
+    let computerSelection;
+
+    for (let i = 0; i < 5; i++) {
+        humanSelection = getHumanChoice();
+        computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+
+    console.log(humanScore > computerScore ? "congratulations you win"
+        : humanScore < computerScore ? "ops you lost" : "it's draw");
+}
+
+playGame();
