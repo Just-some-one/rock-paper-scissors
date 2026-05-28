@@ -10,3 +10,9 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+
+function getHumanChoice() {
+
+    return window.prompt("what is your choice : rock - paper - scissors?");
+}
+
